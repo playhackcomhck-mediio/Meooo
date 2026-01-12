@@ -1,0 +1,38 @@
+-- WanScript'e Brookhaven VIP Butonu Ekleme
+local VIPBtn = Instance.new("TextButton")
+
+VIPBtn.Parent = ContentFrame -- Önceki oluşturduğumuz WanScript menüsünün içine ekliyoruz
+VIPBtn.Size = UDim2.new(0, 180, 0, 40)
+VIPBtn.Position = UDim2.new(0, 10, 0, 80) -- Diğer butonların altına
+VIPBtn.Text = "Bedava VIP Aktif Et"
+VIPBtn.BackgroundColor3 = Color3.fromRGB(255, 170, 0) -- VIP Sarısı
+VIPBtn.TextColor3 = Color3.new(0, 0, 0)
+VIPBtn.Font = Enum.Font.GothamBold
+
+VIPBtn.MouseButton1Click:Connect(function()
+    local lp = game.Players.LocalPlayer
+    
+    -- Brookhaven VIP Veri Değerlerini Simüle Etme
+    -- Bu kod senin karakterine "VIP" etiketi vermeye çalışır
+    local passId = 10254182 -- Brookhaven VIP Gamepass ID
+    
+    -- Yerel olarak (sadece senin ekranında) VIP'yi aktif etmeye zorlar
+    if not lp:FindFirstChild("GamePasses") then
+        local folder = Instance.new("Folder", lp)
+        folder.Name = "GamePasses"
+    end
+    
+    local vipTag = Instance.new("BoolValue", lp.GamePasses)
+    vipTag.Name = tostring(passId)
+    vipTag.Value = true
+
+    VIPBtn.Text = "VIP Başarıyla Aktif!"
+    VIPBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    
+    -- Bildirim gönder
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "WanScript",
+        Text = "Brookhaven VIP Özellikleri Aktif Edildi!",
+        Duration = 5
+    })
+end)
